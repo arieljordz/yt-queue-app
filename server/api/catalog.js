@@ -693,7 +693,7 @@ export default async function handler(req, res) {
       result = await handleDelete(catalog, owner, req.query, flags, { rooms, shares });
     }
     else if (req.method === "POST") {
-      const apiKey = process.env.YT_API_KEY || process.env.VITE_YT_API_KEY;
+      const apiKey = process.env.YT_API_KEY;
       if (req.body?.share !== undefined) result = await handleShare(catalog, await getRooms(), owner, req.body);
       else if (req.body?.save !== undefined) result = await handleSaveSearched(catalog, owner, req.body);
       else if (req.body?.videos !== undefined) result = await handleSaveList(catalog, owner, req.body);
